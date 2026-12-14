@@ -1,12 +1,17 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Anurag Singh portfolio widget</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}.burst{position:fixed;pointer-events:none;font-size:16px;animation:fly .9s ease-out forwards}@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0}}.like{display:inline-flex;align-items:center;gap:10px;font:600 15px Inter,Arial,sans-serif;background:#e8945a;color:#111;border:none;border-radius:99px;padding:12px 22px;cursor:pointer;transition:transform .15s}.like:hover{transform:scale(1.04)}.like svg{width:18px;height:18px}.like.done{background:#fff}
-body{background:transparent;overflow:hidden;padding:6px}
-.c{border:1px solid #e2d9ca;border-radius:18px;background:#fffdf9;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-h4{font-family:'Space Grotesk',Arial,sans-serif;font-size:19px;font-weight:600;color:#141414}p{color:#615c54;font-size:14px;margin-top:2px}p b{color:#141414}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Anurag Singh portfolio widget</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}body{font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}a{color:inherit}.burst{position:fixed;pointer-events:none;font-size:16px;animation:fly .9s ease-out forwards}@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:0}}.like{display:inline-flex;align-items:center;gap:.6em;font-family:Inter,Arial,sans-serif;font-weight:600;background:#e8945a;color:#111;border:none;border-radius:99px;padding:.6em 1.3em;cursor:pointer;white-space:nowrap;transition:transform .15s}.like:hover{transform:scale(1.04)}.like svg{width:1.15em;height:1.15em}.like.done{background:#fff}
+body{background:transparent;display:flex;align-items:center;justify-content:center;padding:4px 2px}
+.c{width:100%;height:min(100%,110px);border:1px solid #e2d9ca;border-radius:min(18px,22vh);background:#fffdf9;display:flex;align-items:center;justify-content:space-between;gap:3vw;padding:0 min(28px,3.5vw);font-size:min(16px,26vh,3.6vw)}
+.t{min-width:0}
+h4{font-family:'Space Grotesk',Arial,sans-serif;font-size:1.2em;font-weight:600;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+p{color:#615c54;font-size:.85em;margin-top:.15em;white-space:nowrap}p b{color:#141414}
+.r{display:flex;gap:.6em;align-items:center;flex:none}
+.like{font-size:.9em}
+.pill{font-size:.75em;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border:1px solid #141414;color:#141414;border-radius:99px;padding:.75em 1.2em;text-decoration:none;white-space:nowrap}
 .like.done{background:#141414;color:#fff}
-</style>
-<div class="c"><div><h4>Found this project interesting?</h4><p id="cl"><b id="n">0</b> people liked this project</p></div><button class="like" id="lb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span>Like this project</span></button></div>
+@media (max-height:70px){p{display:none}}
+@media (max-width:520px){.pill{display:none}}
+</style></head><body>
+<div class="c"><div class="t"><h4>Found this project interesting?</h4><p id="cl"><b id="n">0</b> people liked this project</p></div><div class="r"><button class="like" id="lb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span>Like</span></button></div></div>
 <script>var API='https://abacus.jasoncameron.dev',NS='anuragsingh-materials';
 function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
 function fmt(n){return (+n||0).toLocaleString('en-IN')}
@@ -19,6 +24,7 @@ function wireLike(btn,k,onCount,doneText){
   btn.addEventListener('click',function(e){burst(e.clientX,e.clientY);if(st(lk(k)))return;
     call('/hit/'+NS+'/'+k).then(function(v){st(lk(k),'1');done();onCount(v)}).catch(function(){})});
 }
+
 (function(){var N=document.getElementById('n');call('/get/'+NS+'/p6').then(function(v){N.textContent=fmt(v)}).catch(function(){document.getElementById('cl').style.display='none'});
-wireLike(document.getElementById('lb'),'p6',function(v){N.textContent=fmt(v)},'You liked this project ✓');})();
-</script>
+wireLike(document.getElementById('lb'),'p6',function(v){N.textContent=fmt(v)},'Liked \u2713');})();
+</script></body></html>
