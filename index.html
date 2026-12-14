@@ -315,6 +315,7 @@ section{padding:110px 0;scroll-margin-top:60px;position:relative}
 .gallery.process{grid-template-columns:repeat(7,minmax(0,1fr));margin-top:28px}
 .gallery.process img{aspect-ratio:3/4}
 .fig img{width:100%;border-radius:10px;border:1px solid var(--cline);background:#fff;cursor:zoom-in}
+.figs img+figcaption{margin-bottom:18px}.figs figcaption:last-child{margin-bottom:0}
 .fig figcaption{font-size:13.5px;color:var(--ink-muted);margin-top:8px}
 @media(max-width:860px){.pgrid{grid-template-columns:1fr}.sheet .in{padding:24px 20px 50px}.gallery.process{grid-template-columns:repeat(3,minmax(0,1fr))}.sheet .bar{padding:12px 16px}}
 .case-src{display:none}
@@ -458,7 +459,7 @@ section{padding:110px 0;scroll-margin-top:60px;position:relative}
         <div class="result">Results are being prepared for publication.</div>
         <div class="tags"><span class="tag">TIG arcing</span><span class="tag">In-situ TaC</span><span class="tag">Tribology</span><span class="tag">Metallography</span><span class="tag">Machine learning</span></div>
       </div>
-      <figure class="fig"><img src="m_process.jpg" alt="" data-cap="Flux preparation and TIG arcing route"><figcaption>Flux preparation and TIG arcing route.</figcaption></figure>
+      <div class="fig figs"><img src="m_process.jpg" alt="" data-cap="Flux preparation and TIG arcing route"><figcaption>Flux preparation and TIG arcing route.</figcaption><img src="m_predictor.jpg" alt="" data-cap="Web predictor: enter steel and arc settings to get predicted hardness, wear rate and a process map"><figcaption>Web predictor: inputs, predicted hardness and wear rate, and process map.</figcaption><img src="m_parity.jpg" alt="" data-cap="Predicted vs measured hardness (HV), 89 surfaces: filled = this lab, open = other papers; accuracy 80.7%"><figcaption>Predicted vs measured hardness, 89 surfaces (● this lab, ○ other papers): 80.7% accuracy.</figcaption></div>
     </div>
   </div>
 
@@ -483,7 +484,6 @@ section{padding:110px 0;scroll-margin-top:60px;position:relative}
         <img src="p_samples.jpg" alt="" data-cap="Lignin–LDH/GO samples">
         <img src="p_coater.jpg" alt="" data-cap="Automated coating of electrodes">
         <img src="p_electrode.jpg" alt="" data-cap="Finished coated electrode">
-        <img class="contain wide" src="p_curve.jpg" alt="" data-cap="Wastewater phosphate concentration falling as more electrode pairs are used">
         <img src="sem_rgo.jpg" alt="" data-cap="FE-SEM at ×10,000: wrinkled rGO sheets">
         <img src="sem_np.jpg" alt="" data-cap="FE-SEM at ×50,000: nanoparticle morphology">
       </div>
@@ -507,11 +507,10 @@ section{padding:110px 0;scroll-margin-top:60px;position:relative}
         <div class="tags"><span class="tag">OCP</span><span class="tag">EIS / Bode</span><span class="tag">ASTM D1384</span><span class="tag">ICP-OES</span><span class="tag">Optical microscopy</span><span class="tag">Autolab NOVA</span></div>
       </div>
       <div class="gallery">
-        <img class="wide contain" src="c_alloys.jpg" alt="" data-cap="Cold-plate components tested in the study">
+        <img class="wide" src="c_assembly.jpg" alt="" data-cap="Full-assembly sample string">
         <img src="c_cell.jpg" alt="" data-cap="Three-electrode cell in PG25 coolant">
-        <img src="c_assembly.jpg" alt="" data-cap="Full-assembly sample string">
         <img src="c_icp.jpg" alt="" data-cap="ICP-OES (PerkinElmer Avio 550 Max) for composition and dissolved-Al analysis">
-        <img class="contain" src="c_bode.jpg" alt="" data-cap="Bode phase plots for the separate and full-assembly samples">
+        <img class="contain wide" src="c_bode.jpg" alt="" data-cap="Bode phase plots for the separate and full-assembly samples">
         <img class="contain" style="grid-column:1/-1;aspect-ratio:3/1" src="c_mech.jpg" alt="" data-cap="Proposed galvanic mechanism: Cu defects drive fast Al dissolution">
       </div>
     </div>
